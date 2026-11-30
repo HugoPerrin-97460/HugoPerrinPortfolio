@@ -524,7 +524,7 @@
     </div>
     <div>
       <h4>contact</h4>
-      <ul><li><a href="#contact" data-book>prendre rendez-vous</a></li><li><a href="mailto:hp.hugoperrinpro@gmail.com">email</a></li><li><a href="tel:+262692560451">0692 56 04 51</a></li><li><a href="https://www.linkedin.com/in/hugo-perrin-a75b76275" target="_blank" rel="noopener">linkedin ↗</a></li></ul>
+      <ul><li><a href="#contact" data-book>prendre rendez-vous</a></li><li><a href="mailto:hugoperrinpro@gmail.com">email</a></li><li><a href="tel:+262692560451">0692 56 04 51</a></li><li><a href="https://www.linkedin.com/in/hugo-perrin-a75b76275" target="_blank" rel="noopener">linkedin ↗</a></li></ul>
     </div>
   </div>
   <div class="wrap legal">© hp & co · saint-paul, la réunion <a href="confidentialite.html" style="margin-left:14px;text-decoration:underline">mentions légales</a><button type="button" data-cookies>gérer les cookies</button></div>
@@ -638,8 +638,8 @@
   /* ---------- Prise de rendez-vous ----------
      BOOKING_API = URL de l'application web Google Apps Script (se termine par /exec).
      Tant qu'elle est vide, les boutons ouvrent un email pré-rempli. */
-  const BOOKING_API = "";
-  const fallback = "mailto:hp.hugoperrinpro@gmail.com?subject=" + encodeURIComponent("Rendez-vous HP & CO");
+  const BOOKING_API = "https://script.google.com/macros/s/AKfycbz5CurraZ11tUlBptbwiWUsfs8rarsx2iUJpJtiy-pkZTs_AD6MVt2sjiH5-g6OQnVfBA/exec";
+  const fallback = "mailto:hugoperrinpro@gmail.com?subject=" + encodeURIComponent("Rendez-vous HP & CO");
   const REVENUES = ["Moins de 5 000 €","De 5 000 € à moins de 15 000 €","De 15 000 € à moins de 35 000 €","De 35 000 € à moins de 50 000 €","50 000 € ou plus"];
   const bk = document.getElementById("bk"), form = document.getElementById("bkForm");
   const steps = [...form.querySelectorAll(".bk-step")];
@@ -723,7 +723,7 @@
   function renderSlots(){
     const box = document.getElementById("bkCal");
     slotsPromise.then(days => {
-      if (!days.length){ box.innerHTML = '<div class="bk-load">Aucun créneau libre pour le moment. Écrivez-nous à <a href="' + fallback + '">hp.hugoperrinpro@gmail.com</a>.</div>'; return; }
+      if (!days.length){ box.innerHTML = '<div class="bk-load">Aucun créneau libre pour le moment. Écrivez-nous à <a href="' + fallback + '">hugoperrinpro@gmail.com</a>.</div>'; return; }
       box.innerHTML = '<div class="bk-days"></div><div class="bk-slots"></div><div class="bk-tz">heure de La Réunion (UTC+4)</div>';
       const dayRow = box.querySelector(".bk-days"), grid = box.querySelector(".bk-slots");
       const pickDay = (d, btn) => {
@@ -750,7 +750,7 @@
         if (i === 0) pickDay(d, b);
       });
     }).catch(() => {
-      box.innerHTML = '<div class="bk-load">Impossible de charger l\'agenda. Écrivez-nous à <a href="' + fallback + '">hp.hugoperrinpro@gmail.com</a> ou appelez le 0692 56 04 51.</div>';
+      box.innerHTML = '<div class="bk-load">Impossible de charger l\'agenda. Écrivez-nous à <a href="' + fallback + '">hugoperrinpro@gmail.com</a> ou appelez le 0692 56 04 51.</div>';
     });
   }
 
@@ -774,7 +774,7 @@
         } else if (j.error === "limit"){
           err(5,"Vous avez déjà réservé aujourd'hui. Répondez à l'email de confirmation pour changer de créneau.");
         } else {
-          err(5,"Une erreur est survenue. Réessayez, ou écrivez-nous à hp.hugoperrinpro@gmail.com.");
+          err(5,"Une erreur est survenue. Réessayez, ou écrivez-nous à hugoperrinpro@gmail.com.");
         }
       })
       .catch(() => err(5,"Connexion impossible. Réessayez dans un instant."))
