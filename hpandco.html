@@ -214,6 +214,62 @@
   .cookie .yes{background:var(--paper);color:var(--ink)}
   .legal button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:underline;margin-left:14px}
   .legal button:hover,.legal a:hover{color:var(--paper)}
+
+  /* booking modal */
+  .bk{position:fixed;inset:0;z-index:120;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+  .bk.open{display:flex}
+  .bk-box{position:relative;width:100%;max-width:760px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+  .bk-bar{height:4px;background:var(--line)}
+  .bk-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .35s ease}
+  .bk-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0}
+  .bk-top button{background:none;border:0;font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);cursor:pointer;padding:6px}
+  .bk-top button:hover{color:var(--ink)}
+  .bk-top .x{font-size:22px;line-height:1;letter-spacing:0}
+  .bk-step{display:none;padding:clamp(28px,6vw,64px) clamp(20px,6vw,64px) clamp(32px,6vw,56px)}
+  .bk-step.on{display:block;animation:bkin .35s ease}
+  @keyframes bkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .bk-q{display:flex;gap:12px;align-items:flex-start}
+  .bk-n{flex:0 0 auto;margin-top:6px;width:22px;height:22px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+  .bk-q h3{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;text-transform:none}
+  .bk-q h3 i{color:var(--blue);font-style:normal}
+  .bk-hint{margin:8px 0 0 34px;color:var(--grey);font-size:15px}
+  .bk-body{margin:26px 0 0 34px}
+  .bk-in{width:100%;font:inherit;font-size:clamp(20px,2.6vw,26px);border:0;border-bottom:2px solid #cfcdc5;background:transparent;padding:8px 2px;outline:none;color:var(--ink)}
+  .bk-in:focus{border-color:var(--blue)}
+  .bk-err{min-height:22px;margin-top:10px;color:#c0392b;font-size:14px}
+  .bk-actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .bk-actions .hint{font-family:var(--mono);font-size:11px;color:var(--grey);letter-spacing:.06em}
+  .bk-btn{font:inherit;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,border-color .2s}
+  .bk-btn:hover{background:var(--blue);border-color:var(--blue)}
+  .bk-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink);border-color:var(--ink)}
+  .bk-btn.ghost{background:transparent;color:var(--ink)}
+  .bk-btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .bk-choices{display:flex;flex-direction:column;gap:10px;max-width:420px}
+  .bk-choice{display:flex;align-items:center;gap:12px;font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+  .bk-choice:hover{border-color:var(--ink)}
+  .bk-choice.sel{border-color:var(--blue);background:#eef5fc}
+  .bk-choice b{flex:0 0 auto;width:24px;height:24px;border:1px solid #cfcdc5;display:grid;place-items:center;font-family:var(--mono);font-size:11px;background:var(--white)}
+  .bk-choice.sel b{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .bk-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .bk-day{flex:0 0 auto;font:inherit;text-align:center;padding:10px 12px;min-width:74px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink)}
+  .bk-day small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+  .bk-day strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .bk-day.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .bk-day.sel small{color:#bdbdbd}
+  .bk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:16px}
+  .bk-slot{font:inherit;font-weight:600;padding:11px 0;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink)}
+  .bk-slot:hover{border-color:var(--ink)}
+  .bk-slot.sel{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .bk-tz{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--grey);text-transform:uppercase}
+  .bk-load{color:var(--grey);font-size:15px;padding:12px 0}
+  .bk-legal{margin-top:22px;font-size:12.5px;color:var(--grey);max-width:56ch}
+  .bk-legal a{color:var(--grey)}
+  .bk-done{text-align:center}
+  .bk-done .big{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:14px 0 12px}
+  .bk-done .when{display:inline-block;background:var(--ink2);color:var(--paper);padding:14px 20px;font-weight:700;font-size:18px;margin:8px 0 16px}
+  .bk-done p{color:#2c2c2c;max-width:46ch;margin:0 auto}
+  .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  @media(max-width:600px){.bk{padding:0}.bk-box{max-height:100vh;height:100%;border:0}.bk-body,.bk-hint{margin-left:0}}
 </style>
 </head>
 <body>
@@ -474,6 +530,72 @@
   <div class="wrap legal">© hp & co · saint-paul, la réunion <a href="confidentialite.html" style="margin-left:14px;text-decoration:underline">mentions légales</a><button type="button" data-cookies>gérer les cookies</button></div>
 </footer>
 
+
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous">
+  <div class="bk-box">
+    <div class="bk-bar"><i id="bkBar"></i></div>
+    <div class="bk-top"><button type="button" id="bkBack">← retour</button><button type="button" class="x" id="bkClose" aria-label="Fermer">×</button></div>
+    <form id="bkForm" novalidate autocomplete="on">
+      <input class="bk-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+
+      <div class="bk-step" data-step="1">
+        <div class="bk-q"><span class="bk-n">1</span><h3>Quel est votre nom ?<i>*</i></h3></div>
+        <div class="bk-body">
+          <input class="bk-in" name="name" type="text" placeholder="Répondez ici…" autocomplete="name" maxlength="100"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><span class="hint">appuyez sur entrée ↵</span></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="2">
+        <div class="bk-q"><span class="bk-n">2</span><h3>Quelle est votre adresse e-mail ?<i>*</i></h3></div>
+        <p class="bk-hint">On vous y envoie la confirmation et le lien de l'appel.</p>
+        <div class="bk-body">
+          <input class="bk-in" name="email" type="email" placeholder="nom@exemple.com" autocomplete="email" maxlength="200"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><span class="hint">appuyez sur entrée ↵</span></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="3">
+        <div class="bk-q"><span class="bk-n">3</span><h3>Quel est le chiffre d'affaires mensuel de votre entreprise ?<i>*</i></h3></div>
+        <div class="bk-body">
+          <div class="bk-choices" id="bkRevenue"></div>
+          <div class="bk-err"></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="4">
+        <div class="bk-q"><span class="bk-n">4</span><h3>Quel est le site web de votre entreprise ?</h3></div>
+        <p class="bk-hint">Facultatif. Une page Instagram ou Facebook marche aussi.</p>
+        <div class="bk-body">
+          <input class="bk-in" name="website" type="text" placeholder="https://" autocomplete="url" maxlength="200"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><button class="bk-btn ghost" type="button" data-skip>passer</button></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="5">
+        <div class="bk-q"><span class="bk-n">5</span><h3>Réservez votre appel stratégique gratuit de 25 minutes<i>*</i></h3></div>
+        <div class="bk-body">
+          <div id="bkCal"><div class="bk-load">Chargement des créneaux…</div></div>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="submit" id="bkSubmit" disabled>confirmer le rendez-vous</button></div>
+          <p class="bk-legal">Vos réponses servent uniquement à préparer notre appel. <a href="confidentialite.html" target="_blank">Confidentialité</a></p>
+        </div>
+      </div>
+
+      <div class="bk-step bk-done" data-step="6">
+        <p class="eyebrow">c'est confirmé</p>
+        <div class="big">À très vite, <span id="bkFirst"></span> !</div>
+        <div class="when" id="bkWhen"></div>
+        <p>Un email de confirmation vient de vous être envoyé, avec le lien de l'appel. L'invitation arrive aussi dans votre agenda.</p>
+        <div class="bk-actions" style="justify-content:center"><button class="bk-btn" type="button" id="bkDoneClose">fermer</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
   <p><b>On utilise des cookies publicitaires.</b> Avec votre accord, le pixel Meta mesure les visites et les demandes de rendez-vous pour améliorer nos publicités. Sans votre accord, rien n'est déposé. <a href="confidentialite.html">En savoir plus</a></p>
   <div class="row"><button class="no" type="button" data-consent="no">Refuser</button><button class="yes" type="button" data-consent="yes">Accepter</button></div>
@@ -513,11 +635,150 @@
 <script>
   /* Lien de réservation (Calendly, Cal.com...) : collez-le entre les guillemets.
      Tant qu'il est vide, les boutons ouvrent un email pré-rempli. */
-  const BOOKING_URL = "";
+  /* ---------- Prise de rendez-vous ----------
+     BOOKING_API = URL de l'application web Google Apps Script (se termine par /exec).
+     Tant qu'elle est vide, les boutons ouvrent un email pré-rempli. */
+  const BOOKING_API = "";
   const fallback = "mailto:hp.hugoperrinpro@gmail.com?subject=" + encodeURIComponent("Rendez-vous HP & CO");
+  const REVENUES = ["Moins de 5 000 €","De 5 000 € à moins de 15 000 €","De 15 000 € à moins de 35 000 €","De 35 000 € à moins de 50 000 €","50 000 € ou plus"];
+  const bk = document.getElementById("bk"), form = document.getElementById("bkForm");
+  const steps = [...form.querySelectorAll(".bk-step")];
+  const data = { revenue:"", start:"" };
+  let step = 1, slotsPromise = null, lastFocus = null;
+
   document.querySelectorAll("[data-book]").forEach(a => {
-    a.href = BOOKING_URL || fallback;
-    if (BOOKING_URL) { a.target = "_blank"; a.rel = "noopener"; }
+    if (!BOOKING_API) { a.href = fallback; return; }
+    a.href = "#rendez-vous";
+    a.addEventListener("click", e => { e.preventDefault(); openBooking(); });
+  });
+  if (BOOKING_API && location.hash === "#rendez-vous") openBooking();
+
+  function openBooking(){
+    lastFocus = document.activeElement;
+    bk.classList.add("open"); document.body.style.overflow = "hidden";
+    if (!slotsPromise) slotsPromise = loadSlots();
+    if (step === 6) resetForm();
+    show(step);
+    if (window.fbq) hpTrack("InitiateCheckout");
+  }
+  function closeBooking(){
+    bk.classList.remove("open"); document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function resetForm(){ form.reset(); data.revenue = ""; data.start = ""; step = 1; slotsPromise = loadSlots(); form.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel")); }
+  function show(n){
+    step = n;
+    steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
+    document.getElementById("bkBar").style.width = Math.min(100, (n-1)/5*100) + "%";
+    document.getElementById("bkBack").style.visibility = (n > 1 && n < 6) ? "visible" : "hidden";
+    const inp = steps[n-1].querySelector("input.bk-in");
+    if (inp) setTimeout(() => inp.focus(), 60);
+    if (n === 5) renderSlots();
+  }
+  function err(n, msg){ steps[n-1].querySelector(".bk-err").textContent = msg || ""; }
+  function validate(n){
+    if (n === 1){ const v = form.name.value.trim(); if (v.length < 2){ err(1,"Merci d'indiquer votre nom."); return false; } }
+    if (n === 2){ const v = form.email.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ err(2,"Cette adresse e-mail ne semble pas valide."); return false; } }
+    if (n === 3 && !data.revenue){ err(3,"Choisissez une réponse."); return false; }
+    err(n,""); return true;
+  }
+  function next(){ if (validate(step)) show(step + 1); }
+
+  form.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", next));
+  form.querySelector("[data-skip]").addEventListener("click", () => { form.website.value = ""; show(5); });
+  document.getElementById("bkBack").addEventListener("click", () => { if (step > 1) show(step - 1); });
+  document.getElementById("bkClose").addEventListener("click", closeBooking);
+  document.getElementById("bkDoneClose").addEventListener("click", closeBooking);
+  bk.addEventListener("click", e => { if (e.target === bk) closeBooking(); });
+  document.addEventListener("keydown", e => {
+    if (!bk.classList.contains("open")) return;
+    if (e.key === "Escape") return closeBooking();
+    if (step === 3 && /^[a-eA-E]$/.test(e.key)) { pickRevenue("abcde".indexOf(e.key.toLowerCase())); return; }
+    if (e.key === "Enter" && step < 5 && e.target.tagName !== "BUTTON") { e.preventDefault(); next(); }
+  });
+
+  /* Question 3 : choix A–E */
+  const rev = document.getElementById("bkRevenue");
+  REVENUES.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bk-choice";
+    b.innerHTML = "<b>" + "ABCDE"[i] + "</b>" + r;
+    b.addEventListener("click", () => pickRevenue(i));
+    rev.appendChild(b);
+  });
+  function pickRevenue(i){
+    data.revenue = REVENUES[i];
+    [...rev.children].forEach((c, j) => c.classList.toggle("sel", j === i));
+    err(3,""); setTimeout(() => show(4), 280);
+  }
+
+  /* Question 5 : créneaux */
+  function loadSlots(){
+    return fetch(BOOKING_API + "?action=slots").then(r => r.json()).then(j => { if (!j.ok) throw 0; return j.days || []; });
+  }
+  const fmtDay = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", weekday:"short" });
+  const fmtNum = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", day:"numeric" });
+  const fmtMon = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", month:"short" });
+  const fmtLong = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
+  function renderSlots(){
+    const box = document.getElementById("bkCal");
+    slotsPromise.then(days => {
+      if (!days.length){ box.innerHTML = '<div class="bk-load">Aucun créneau libre pour le moment. Écrivez-nous à <a href="' + fallback + '">hp.hugoperrinpro@gmail.com</a>.</div>'; return; }
+      box.innerHTML = '<div class="bk-days"></div><div class="bk-slots"></div><div class="bk-tz">heure de La Réunion (UTC+4)</div>';
+      const dayRow = box.querySelector(".bk-days"), grid = box.querySelector(".bk-slots");
+      const pickDay = (d, btn) => {
+        [...dayRow.children].forEach(c => c.classList.toggle("sel", c === btn));
+        grid.innerHTML = "";
+        d.slots.forEach(s => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "bk-slot" + (s.start === data.start ? " sel" : ""); b.textContent = s.label;
+          b.addEventListener("click", () => {
+            data.start = s.start;
+            grid.querySelectorAll(".bk-slot").forEach(x => x.classList.toggle("sel", x === b));
+            document.getElementById("bkSubmit").disabled = false; err(5,"");
+          });
+          grid.appendChild(b);
+        });
+      };
+      days.forEach((d, i) => {
+        const dt = new Date(d.slots[0].start);
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "bk-day";
+        b.innerHTML = "<small>" + fmtDay.format(dt).replace(".","") + "</small><strong>" + fmtNum.format(dt) + "</strong><small>" + fmtMon.format(dt).replace(".","") + "</small>";
+        b.addEventListener("click", () => pickDay(d, b));
+        dayRow.appendChild(b);
+        if (i === 0) pickDay(d, b);
+      });
+    }).catch(() => {
+      box.innerHTML = '<div class="bk-load">Impossible de charger l\'agenda. Écrivez-nous à <a href="' + fallback + '">hp.hugoperrinpro@gmail.com</a> ou appelez le 0692 56 04 51.</div>';
+    });
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!data.start){ err(5,"Choisissez un créneau."); return; }
+    const btn = document.getElementById("bkSubmit");
+    btn.disabled = true; btn.textContent = "réservation…";
+    const payload = { name: form.name.value.trim(), email: form.email.value.trim(), revenue: data.revenue, website: form.website.value.trim(), start: data.start, website_hp: form.website_hp.value };
+    fetch(BOOKING_API, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok){
+          document.getElementById("bkFirst").textContent = payload.name.split(/\s+/)[0];
+          document.getElementById("bkWhen").textContent = fmtLong.format(new Date(payload.start)).replace(":", "h");
+          hpTrack("Lead", { content_name: "Appel stratégique HP & CO", value: 0, currency: "EUR" });
+          show(6);
+        } else if (j.error === "taken"){
+          err(5,"Ce créneau vient d'être pris. Choisissez-en un autre.");
+          data.start = ""; slotsPromise = loadSlots(); renderSlots();
+        } else if (j.error === "limit"){
+          err(5,"Vous avez déjà réservé aujourd'hui. Répondez à l'email de confirmation pour changer de créneau.");
+        } else {
+          err(5,"Une erreur est survenue. Réessayez, ou écrivez-nous à hp.hugoperrinpro@gmail.com.");
+        }
+      })
+      .catch(() => err(5,"Connexion impossible. Réessayez dans un instant."))
+      .finally(() => { btn.textContent = "confirmer le rendez-vous"; btn.disabled = !data.start; });
   });
   /* Vidéo Guyajeux : remplace le placeholder dès qu'un lien est renseigné */
   document.querySelectorAll(".video[data-src]").forEach(v => {
