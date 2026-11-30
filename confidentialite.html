@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>confidentialité et cookies, hp & co</title>
+<meta name="description" content="Politique de confidentialité et de cookies de HP & CO."/>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="images/hpco-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0a0a0a;--paper:#fafaf8;--grey:#6b6b6b;--line:#e3e1da;--blue:#226cb9;--pad:clamp(16px,5vw,64px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue)}
+  header{border-bottom:1px solid var(--line)}
+  header .in,main{max-width:780px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  header .in{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+  .brand img{width:30px;height:30px;border-radius:7px}
+  main{padding-top:64px;padding-bottom:96px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  h1{font-size:clamp(34px,5vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:14px 0 10px;text-transform:lowercase}
+  h1 b{font-weight:800}
+  .date{color:var(--grey);font-size:14px;margin-bottom:40px}
+  h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:40px 0 12px;text-transform:lowercase}
+  p,li{color:#2c2c2c}
+  p+p{margin-top:12px}
+  ul{margin:10px 0 0 20px}
+  li+li{margin-top:6px}
+  button{font:inherit;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;margin-top:14px}
+  button:hover{background:var(--blue);border-color:var(--blue)}
+  .ok{display:none;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--grey)}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="brand" href="hpandco.html"><img src="images/hpco-logo.png" alt=""/>hp & co</a><a href="hpandco.html">← retour</a></div></header>
+<main>
+  <p class="eyebrow">données personnelles</p>
+  <h1>confidentialité <b>et cookies.</b></h1>
+  <p class="date">Dernière mise à jour : 30 novembre 2026</p>
+
+  <h2>qui est responsable ?</h2>
+  <p>Le site hugoperr.in et la page HP & CO sont édités par Hugo Perrin (HP & CO), Saint-Paul, La Réunion. Pour toute question sur vos données : <a href="mailto:hp.hugoperrinpro@gmail.com">hp.hugoperrinpro@gmail.com</a>.</p>
+
+  <h2>quelles données, et pourquoi ?</h2>
+  <ul>
+    <li><b>Demande de rendez-vous :</b> si vous remplissez notre formulaire de prise de rendez-vous, nous recevons les informations que vous y saisissez (nom, coordonnées, informations sur votre entreprise). Elles servent uniquement à vous recontacter et à préparer notre échange.</li>
+    <li><b>Mesure publicitaire :</b> uniquement si vous l'acceptez, le pixel Meta enregistre votre visite et, le cas échéant, l'envoi d'une demande de rendez-vous. Cela nous permet de mesurer et d'améliorer nos publicités sur Facebook et Instagram.</li>
+  </ul>
+  <p>Nous ne vendons pas vos données.</p>
+
+  <h2>les cookies</h2>
+  <p>Sans votre accord, aucun cookie publicitaire n'est déposé. Si vous cliquez sur « Accepter », le pixel Meta (Meta Platforms Ireland Ltd.) dépose des cookies dans votre navigateur. Votre choix est conservé 6 mois sur votre appareil, puis il vous est redemandé.</p>
+  <p>Vous pouvez changer d'avis à tout moment :</p>
+  <button type="button" id="reset">Retirer mon consentement</button>
+  <p class="ok" id="ok">C'est fait. Le bandeau vous sera reproposé sur la page HP & CO.</p>
+
+  <h2>combien de temps ?</h2>
+  <p>Les demandes de rendez-vous sont conservées le temps de notre relation commerciale, puis au maximum 3 ans après le dernier contact. Le choix de cookies est conservé 6 mois.</p>
+
+  <h2>vos droits</h2>
+  <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:hp.hugoperrinpro@gmail.com">hp.hugoperrinpro@gmail.com</a>. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+
+  <h2>hébergement</h2>
+  <p>Le site est hébergé par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+</main>
+<script>
+  document.getElementById("reset").addEventListener("click", () => {
+    try { localStorage.removeItem("hpco_consent"); } catch(e) {}
+    document.getElementById("ok").style.display = "block";
+  });
+</script>
+</body>
+</html>
