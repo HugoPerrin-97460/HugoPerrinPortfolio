@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>hp & co, agence de communication pour pme et tpe à la réunion</title>
+<meta name="description" content="HP & CO, agence de communication à La Réunion : vidéos, réseaux sociaux, publicité, site et avis Google pour les PME et TPE. Plus de visibilité, plus de clients, plus de réservations."/>
+<meta property="og:title" content="HP & CO, plus de clients pour les PME et TPE de La Réunion"/>
+<meta property="og:description" content="Un retour de 3x sur votre investissement, sinon vous ne nous gardez pas."/>
+<link rel="icon" href="images/hpco-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --ink2:#161616;
+    --paper:#fafaf8;
+    --white:#ffffff;
+    --grey:#6b6b6b;
+    --line:#e3e1da;
+    --soft:#f1f0eb;
+    --sky:#6ab5eb;
+    --blue:#226cb9;
+    --violet:#6b489f;
+    --grad:linear-gradient(115deg,var(--sky) 0%,var(--blue) 50%,var(--violet) 100%);
+    --maxw:1240px;
+    --pad:clamp(16px,5vw,64px);
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--ink);color:var(--paper)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  section{padding:clamp(64px,9vw,112px) 0}
+
+  /* type */
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  h1,h2,h3{text-transform:lowercase;letter-spacing:-.03em;line-height:1.02}
+  h2{font-size:clamp(32px,4.6vw,54px);font-weight:300;margin-top:14px;max-width:22ch}
+  h2 b,h1 b{font-weight:800}
+  .hl{background:linear-gradient(transparent 64%,rgba(106,181,235,.45) 64%)}
+  .sub{color:var(--grey);font-size:clamp(16px,1.6vw,18px);max-width:56ch;margin-top:16px}
+  .center{text-align:center}
+  .center h2,.center .sub{margin-left:auto;margin-right:auto}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{background:var(--blue);border-color:var(--blue)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+  .btn-grad{background:var(--grad);color:var(--white);border:0;padding:16px 26px}
+  .btn-grad:hover{filter:brightness(1.08)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.88);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
+  .brand img{width:32px;height:32px;border-radius:7px;object-fit:cover}
+  .links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500;text-transform:lowercase;color:var(--grey)}
+  .links a:hover{color:var(--ink)}
+  .links .btn{padding:10px 16px;font-size:12px;color:var(--paper)}
+  @media(max-width:880px){.links a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:clamp(64px,11vw,140px) 0 clamp(40px,6vw,72px)}
+  .hero h1{font-size:clamp(42px,7.4vw,100px);font-weight:300;line-height:.98;letter-spacing:-.045em;max-width:15ch;margin-top:20px}
+  .hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:clamp(17px,1.9vw,21px);color:#2c2c2c;max-width:46ch;margin-top:26px}
+  .ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--white);border:1px solid var(--line);padding:26px 22px 24px}
+  .stat .n{font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .stat .l{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+
+
+  /* featured case */
+  .feat{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .pill{display:inline-block;background:#e3eefa;color:var(--blue);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px}
+  .feat h2{font-weight:800;font-size:clamp(30px,3.8vw,46px);margin-top:18px}
+  .feat .sub{color:#2c2c2c}
+  .kpi{margin-top:26px;background:var(--ink2);color:var(--paper);display:grid;grid-template-columns:1fr 1fr}
+  .kpi > div{padding:22px 24px}
+  .kpi > div + div{border-left:1px solid #333}
+  .kpi .n{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpi .l{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a5a5a5}
+  .feat .btn{margin-top:24px}
+  .video{position:relative;aspect-ratio:16/10;background:#1b1b1b;overflow:hidden}
+  .video video,.video iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 30% 20%,rgba(106,181,235,.35),transparent 55%),radial-gradient(circle at 80% 90%,rgba(107,72,159,.45),transparent 55%),#141414;color:#bdbdbd;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .video .play{width:68px;height:68px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+  .video .play::after{content:"";border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  @media(max-width:860px){.feat{grid-template-columns:1fr}}
+
+  /* comparison */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .col{padding:30px 28px 32px;border:1px solid var(--line);background:var(--white)}
+  .col.us{background:var(--ink2);color:var(--paper);border-color:var(--ink2);position:relative}
+  .col.us::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+  .col h3{font-size:22px;font-weight:800}
+  .col ul{list-style:none;margin-top:18px}
+  .col li{padding:13px 0 13px 30px;border-top:1px solid var(--line);position:relative;font-size:16px}
+  .col.us li{border-color:#2c2c2c}
+  .col li::before{position:absolute;left:0;top:13px;font-family:var(--mono);font-size:14px}
+  .col.them li{color:var(--grey)}
+  .col.them li::before{content:"×";color:#b3b1a9}
+  .col.us li::before{content:"✓";color:var(--sky)}
+  @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .card{background:var(--ink2);border:1px solid var(--ink2);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(34,108,185,.7)}
+  .card .head{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--ink2);margin:-1px -1px 0;padding:18px 22px;min-height:84px}
+  .ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+  .ico svg{display:block;width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:21px;font-weight:800;color:var(--ink)}
+  .card p{font-size:15px;color:#b4b4b4;padding:22px 22px 26px}
+  @media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.svc{grid-template-columns:1fr}}
+
+  /* stages */
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .stage{border:1px solid var(--line);background:var(--white);padding:30px 28px}
+  .stage .ph-n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .stage h3{font-size:26px;font-weight:800;margin:10px 0 8px}
+  .stage p{color:var(--grey);font-size:15px}
+  .stage ul{list-style:none;margin-top:16px}
+  .stage li{padding:10px 0 10px 22px;border-top:1px solid var(--line);position:relative;font-size:15px}
+  .stage li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;background:var(--grad)}
+  @media(max-width:760px){.stages{grid-template-columns:1fr}}
+
+  /* industries */
+  .ind{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}
+  .tile{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1b1b1b;color:var(--white);display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%);transition:opacity .3s}
+  .tile::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;mix-blend-mode:multiply;transition:opacity .4s;z-index:1}
+  .tile:hover img{transform:scale(1.06)}
+  .tile:hover::before{opacity:.55}
+  .tile .k,.tile h3{position:relative;z-index:2}
+  .tile .k{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.85)}
+  .tile h3{font-size:17px;font-weight:800;line-height:1.1}
+  @media(max-width:960px){.ind{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.ind{grid-template-columns:1fr 1fr}}
+
+  /* results */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+  .r{position:relative;background:var(--ink2);padding:40px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+  .r .sector{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--white);color:var(--ink);border:1px solid var(--ink);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;white-space:nowrap}
+  .r .brand-name{color:var(--paper);font-size:21px;font-weight:500;letter-spacing:-.01em}
+  .r .win{background:rgba(106,181,235,.12);border:1px solid rgba(106,181,235,.25);padding:12px 18px;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .r .win span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .r .pic{width:100%;aspect-ratio:16/10;overflow:hidden;background:#222;margin-top:auto}
+  .r .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .r:hover .pic img{transform:scale(1.04)}
+  @media(max-width:900px){.res{grid-template-columns:1fr;gap:34px}}
+
+  /* founder */
+  .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:center}
+  .founder img{aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--soft)}
+  .founder h2{font-size:clamp(28px,3.6vw,44px)}
+  .founder p{margin-top:18px;color:#2c2c2c;max-width:56ch}
+  .founder .lk{display:inline-block;margin-top:22px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px;text-transform:lowercase}
+  @media(max-width:820px){.founder{grid-template-columns:1fr}.founder img{max-width:340px}}
+
+  /* faq */
+  .faq{max-width:860px;margin:36px auto 0;border-top:1px solid var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);font-size:20px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:12px;color:#2f2f2f;max-width:70ch}
+
+  /* closing */
+  .close{background:var(--ink2);color:var(--paper);text-align:center}
+  .close h2{font-size:clamp(34px,5.4vw,66px);max-width:20ch;margin:0 auto}
+  .close .mark{background:linear-gradient(transparent 58%,var(--blue) 58%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .close p{color:#b9b9b9;max-width:62ch;margin:24px auto 34px;font-size:17px}
+
+  footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #222}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+  .foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6d6d6;margin-bottom:14px;font-weight:500}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .foot a:hover{color:var(--paper)}
+  .foot .tagline{margin-top:14px;font-size:15px;max-width:32ch}
+  .legal{border-top:1px solid #222;padding-top:22px;padding-bottom:28px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><img src="images/hpco-logo.png" alt=""/>hp & co</a>
+    <div class="links">
+      <a href="#services">services</a>
+      <a href="#secteurs">secteurs</a>
+      <a href="#resultats">résultats</a>
+      <a href="#faq">faq</a>
+      <a class="btn btn-ink" href="#contact" data-book>prendre rendez-vous</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">pour les pme et tpe de la réunion</p>
+      <h1 class="reveal">l'agence qui transforme vos vues <b>en clients.</b></h1>
+      <p class="sub reveal">Vidéos, réseaux sociaux, publicité et site : on s'occupe de votre communication, vous vous occupez de vos clients.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-ink" href="#contact" data-book>prendre rendez-vous →</a>
+        <a class="btn btn-line" href="#resultats">voir nos résultats</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STATS -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="n">1 M€+</div><div class="l">de chiffre d'affaires généré</div></div>
+      <div class="stat reveal"><div class="n">425 k€+</div><div class="l">de budget publicitaire piloté</div></div>
+      <div class="stat reveal"><div class="n">80 k</div><div class="l">vues sur une seule vidéo client</div></div>
+      <div class="stat reveal"><div class="n">5 ans</div><div class="l">à lancer des entreprises</div></div>
+    </div>
+  </div>
+
+  <!-- 4. FEATURED CASE: GUYAJEUX -->
+  <section>
+    <div class="wrap feat">
+      <div class="reveal">
+        <span class="pill">cas client · guyajeux saint-paul</span>
+        <h2>guyajeux a atteint son objectif du mois dès le 15.</h2>
+        <p class="sub">Une boutique de jeux de société, une nouvelle stratégie de contenu, et un chiffre d'affaires mensuel bouclé en deux semaines.</p>
+        <div class="kpi">
+          <div><div class="n">15 k€</div><div class="l">objectif mensuel atteint le 15</div></div>
+          <div><div class="n">80 k</div><div class="l">vues sur une seule vidéo</div></div>
+        </div>
+        <a class="btn btn-ink" href="https://www.instagram.com/guyajeux_saintpaul/" target="_blank" rel="noopener">voir leur instagram →</a>
+      </div>
+      <!-- Vidéo Guyajeux (Google Drive, partagée "tous ceux qui ont le lien") -->
+      <div class="video reveal">
+        <iframe src="https://drive.google.com/file/d/1zk5a9Qlctv-J1XzsWsBoVmh8V3buVf3c/preview" title="Vidéo Guyajeux" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPARISON -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow reveal">pourquoi nous</p>
+      <h2 class="reveal">ils comptent les likes. <b>nous, on compte les clients.</b></h2>
+      <div class="cmp">
+        <div class="col them reveal">
+          <h3>l'agence classique</h3>
+          <ul>
+            <li>Des visuels statiques qui se ressemblent</li>
+            <li>Un rapport de likes chaque mois</li>
+            <li>Un engagement de 6 ou 12 mois</li>
+            <li>Un budget pub dépensé sans contrôle</li>
+            <li>Votre site, ce n'est pas son problème</li>
+          </ul>
+        </div>
+        <div class="col us reveal">
+          <h3>hp & co</h3>
+          <ul>
+            <li>Des vidéos avec une histoire et de l'émotion</li>
+            <li>Des objectifs en clients et en réservations</li>
+            <li>Payé à la semaine au démarrage</li>
+            <li>Des tests à petit budget, coupés s'ils ne marchent pas</li>
+            <li>Site, réservation et avis Google inclus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow reveal">services</p>
+      <h2 class="reveal">tout ce qui fait venir <b>des clients.</b></h2>
+      <div class="svc">
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-3v10l-4-3"/></svg></div><h3>contenu & vidéos</h3></div>
+          <p>Des vidéos et publications pensées pour arrêter le scroll, planifiées chaque mois.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div><h3>publicité</h3></div>
+          <p>Meta, Instagram et TikTok Ads pour remplir les jours creux et vos événements.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19"/><path d="M6 6.5h.01M8.5 6.5h.01"/></svg></div><h3>site web</h3></div>
+          <p>Création ou refonte du site, pour que vos clients arrivent au bon endroit : prise de rendez-vous, site e-commerce, devis automatique…</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div><h3>seo + aio (référencement ia)</h3></div>
+          <p>Apparaître sur Google, et être recommandé par ChatGPT quand vos clients cherchent votre métier.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></div><h3>fidélisation</h3></div>
+          <p>Emails, SMS, retargeting et plaques d'avis Google : vos clients reviennent, et ils parlent de vous.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><h3>b2b / génération de prospects</h3></div>
+          <p>Trouver et contacter les entreprises qui ont besoin de vous : listes de prospects, emails et relances.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STAGES -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow reveal">pour qui</p>
+      <h2 class="reveal">où en êtes-vous <b>aujourd'hui ?</b></h2>
+      <div class="stages">
+        <div class="stage reveal">
+          <span class="ph-n">étape 1 · se faire connaître</span>
+          <h3>vous démarrez</h3>
+          <p>Vous avez un bon produit, mais peu de monde le sait.</p>
+          <ul>
+            <li>Peu ou pas de présence sur les réseaux</li>
+            <li>Moins d'avis Google que vos concurrents</li>
+            <li>Pas de site, ou un site qui ne sert à rien</li>
+          </ul>
+        </div>
+        <div class="stage reveal">
+          <span class="ph-n">étape 2 · accélérer</span>
+          <h3>vous voulez plus</h3>
+          <p>Les clients viennent, mais pas assez souvent ni assez régulièrement.</p>
+          <ul>
+            <li>Des jours creux en semaine</li>
+            <li>Des clients qui ne reviennent pas</li>
+            <li>Trop de messages pour y répondre seul</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INDUSTRIES -->
+  <section id="secteurs">
+    <div class="wrap">
+      <p class="eyebrow reveal">secteurs</p>
+      <h2 class="reveal">la communication des entreprises <b>de l'île.</b></h2>
+      <div class="ind">
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1610057052613-bb574bb4e4c9?auto=format&fit=crop&w=900&q=70" alt="Commerçante derrière son comptoir" loading="lazy"/><span class="k">01</span><h3>commerces & boutiques</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1517638851339-a711cfcf3279?auto=format&fit=crop&w=900&q=70" alt="Serveur avec un plateau dans un bar" loading="lazy"/><span class="k">02</span><h3>restaurants & cafés</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1743657106173-65fc69fa0923?auto=format&fit=crop&w=900&q=70" alt="Bateau sur une eau turquoise" loading="lazy"/><span class="k">03</span><h3>tourisme & loisirs</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1664549760921-2198b054a592?auto=format&fit=crop&w=900&q=70" alt="Coiffure dans un salon de beauté" loading="lazy"/><span class="k">04</span><h3>beauté & bien-être</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1721222204126-e7042f2893b1?auto=format&fit=crop&w=900&q=70" alt="Maison moderne avec piscine" loading="lazy"/><span class="k">05</span><h3>immobilier & voyages</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RESULTS -->
+  <section id="resultats" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow reveal">résultats</p>
+      <h2 class="reveal">on ne montre pas des logos. <b>on montre ce qui s'est passé.</b></h2>
+      <div class="res">
+        <div class="r reveal">
+          <span class="sector">e-commerce</span>
+          <div class="brand-name">atelier ramatuelle</div>
+          <div class="win"><span>28 k€ en 24 h</span></div>
+          <div class="pic"><img src="images/atelierramatuelle-hero.png" alt="AtelierRamatuelle" loading="lazy"/></div>
+        </div>
+        <div class="r reveal">
+          <span class="sector">bar à jeux</span>
+          <div class="brand-name">guyajeux</div>
+          <div class="win"><span>le ca cible du mois atteint dès le 15</span></div>
+          <div class="pic"><img src="https://images.unsplash.com/photo-1659434567031-a98e1187a9e3?auto=format&fit=crop&w=900&q=70" alt="Partie de jeu de société" loading="lazy"/></div>
+        </div>
+        <div class="r reveal">
+          <span class="sector">viralité</span>
+          <div class="brand-name">magnette</div>
+          <div class="win"><span>500 k vues</span></div>
+          <div class="pic"><img src="images/magnette-hero.png" alt="La Magnette" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOUNDER -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap founder">
+      <img class="reveal" src="images/portrait.jpg" alt="Hugo Perrin, fondateur de HP & CO" loading="lazy"/>
+      <div class="reveal">
+        <p class="eyebrow">pourquoi hp & co existe</p>
+        <h2>hugo perrin a créé hp & co pour une agence <b>qui pense comme un chef d'entreprise.</b></h2>
+        <p>Avant HP & CO, il a lancé ses propres marques en France, en Norvège et en Allemagne, avec son propre argent. Il sait ce que vaut chaque euro dépensé en communication.</p>
+        <a class="lk" href="index.html">voir son portfolio →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="reveal center" style="margin:0 auto"><b>questions fréquentes</b></h2>
+      <div class="faq">
+        <details class="reveal"><summary>Et si ça ne marche pas au début ?</summary><p>Au démarrage, vous payez à la semaine, avec -33 % sur les trois premières semaines. On vise un premier résultat rapide pour chaque client.</p></details>
+        <details class="reveal"><summary>J'ai peur de me ruiner en publicité.</summary><p>On teste avec quelques dizaines d'euros sur quelques jours. Si les chiffres ne suivent pas, on coupe tout de suite.</p></details>
+        <details class="reveal"><summary>Est-ce que la mise à jour du site est incluse ?</summary><p>Oui. Nous pouvons modifier directement votre site selon la meilleure stratégie pour votre entreprise : prise de rendez-vous, devis automatique, e-commerce, référencement SEO et IA, et bien plus encore.</p></details>
+        <details class="reveal"><summary>Comment ça se passe quand on travaille ensemble ?</summary><p>Nous travaillons à un rythme soutenu, avec un rendez-vous régulier pour faire le point et ajuster la stratégie. Plutôt qu'une feuille de route marketing rigide, nous saisissons les opportunités et activons rapidement les bons leviers, pour que vous voyiez de vrais résultats.</p></details>
+        <details class="reveal"><summary>Je n'ai aucune idée de contenu.</summary><p>C'est notre travail : une stratégie de contenu construite à partir de ce qui marche déjà chez vos concurrents et ailleurs.</p></details>
+        <details class="reveal"><summary>Je vais recevoir plus de messages, comment suivre ?</summary><p>On peut mettre en place une IA qui connaît vos informations et répond aux questions fréquentes en DM.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CLOSING -->
+  <section class="close" id="contact">
+    <div class="wrap">
+      <h2 class="reveal" style="font-weight:300">un retour de <b class="mark">3x sur votre investissement</b>, sinon vous ne nous gardez pas.</h2>
+      <p class="reveal">C'est le standard que nous nous fixons. Nous visons un succès rapide, pour que vous voyiez vite les résultats de notre collaboration. HP & CO crée un impact durable pour votre entreprise : plus de visibilité, plus de clients, plus de réservations.</p>
+      <a class="btn btn-grad reveal" href="#" data-book>prendre rendez-vous →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" style="color:var(--paper)"><img src="images/hpco-logo.png" alt=""/>hp & co</a>
+      <p class="tagline">Contenu · Publicité · Croissance. L'agence de communication des PME et TPE de La Réunion.</p>
+    </div>
+    <div>
+      <h4>services</h4>
+      <ul><li><a href="#services">contenu & vidéos</a></li><li><a href="#services">publicité</a></li><li><a href="#services">site web</a></li><li><a href="#services">seo + aio</a></li></ul>
+    </div>
+    <div>
+      <h4>agence</h4>
+      <ul><li><a href="#resultats">résultats</a></li><li><a href="#secteurs">secteurs</a></li><li><a href="#faq">faq</a></li><li><a href="index.html">portfolio</a></li></ul>
+    </div>
+    <div>
+      <h4>contact</h4>
+      <ul><li><a href="#contact" data-book>prendre rendez-vous</a></li><li><a href="mailto:hp.hugoperrinpro@gmail.com">email</a></li><li><a href="tel:+262692560451">0692 56 04 51</a></li><li><a href="https://www.linkedin.com/in/hugo-perrin-a75b76275" target="_blank" rel="noopener">linkedin ↗</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap legal">© hp & co · saint-paul, la réunion</div>
+</footer>
+
+<script>
+  /* Lien de réservation (Calendly, Cal.com...) : collez-le entre les guillemets.
+     Tant qu'il est vide, les boutons ouvrent un email pré-rempli. */
+  const BOOKING_URL = "";
+  const fallback = "mailto:hp.hugoperrinpro@gmail.com?subject=" + encodeURIComponent("Rendez-vous HP & CO");
+  document.querySelectorAll("[data-book]").forEach(a => {
+    a.href = BOOKING_URL || fallback;
+    if (BOOKING_URL) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  /* Vidéo Guyajeux : remplace le placeholder dès qu'un lien est renseigné */
+  document.querySelectorAll(".video[data-src]").forEach(v => {
+    if (!v.dataset.src) return;
+    v.innerHTML = '<video src="' + v.dataset.src + '" controls playsinline preload="metadata"></video>';
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
