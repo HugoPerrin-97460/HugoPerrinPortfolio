@@ -62,10 +62,13 @@
   nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
   .brand img{width:32px;height:32px;border-radius:7px;object-fit:cover}
+  .brand img.wordmark{width:auto;height:28px;border-radius:0;object-fit:contain}
   .links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500;text-transform:lowercase;color:var(--grey)}
   .links a:hover{color:var(--ink)}
   .links .btn{padding:10px 16px;font-size:12px;color:var(--paper)}
   @media(max-width:880px){.links a:not(.btn){display:none}}
+  .links .btn{white-space:nowrap}
+  @media(max-width:420px){.links .btn{padding:9px 12px;font-size:11px}.brand img.wordmark{height:24px}}
 
   /* hero */
   .hero{padding:clamp(64px,11vw,140px) 0 clamp(40px,6vw,72px)}
@@ -279,7 +282,7 @@
 
 <header>
   <nav class="wrap">
-    <a class="brand" href="#top"><img src="images/hpco-logo.png" alt=""/>hp & co</a>
+    <a class="brand" href="#top" aria-label="HP & CO, accueil"><img class="wordmark" src="images/hpco-logo-wordmark.png" alt="HP & CO"/></a>
     <div class="links">
       <a href="#services">services</a>
       <a href="#secteurs">secteurs</a>
