@@ -207,7 +207,7 @@
   :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
   /* cookie banner */
-  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:720px;margin:0 auto;background:var(--ink2);color:#d6d6d6;padding:22px 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);display:none}
+  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:130;max-width:720px;margin:0 auto;background:var(--ink2);color:#d6d6d6;padding:22px 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);display:none}
   .cookie.show{display:block}
   .cookie::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
   .cookie p{font-size:14.5px;line-height:1.55}
@@ -625,8 +625,18 @@
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
   }
-  /* À appeler pour les conversions (ex. hpTrack('Lead') à l'envoi du Typeform) */
-  window.hpTrack = function(evt, params){ if (readConsent()==="yes" && window.fbq) fbq('track', evt, params||{}); };
+  /* Événements pixel. custom = true pour un événement personnalisé (ex. FormStart). */
+  window.hpTrack = function(evt, params, custom){
+    if (readConsent()!=="yes" || !window.fbq) return false;
+    fbq(custom ? 'trackCustom' : 'track', evt, params||{});
+    return true;
+  };
+  /* "Formulaire commencé" : envoyé une fois par visite, à l'ouverture du formulaire.
+     Si le visiteur accepte les cookies après avoir ouvert le formulaire, il part à ce moment-là. */
+  let formOpened = false, formStartSent = false;
+  function sendFormStart(){
+    if (formOpened && !formStartSent && hpTrack("FormStart", { content_name: "Appel stratégique HP & CO" }, true)) formStartSent = true;
+  }
   const banner = document.getElementById("cookie");
   function showBanner(){ banner.classList.add("show"); }
   function hideBanner(){ banner.classList.remove("show"); }
@@ -634,7 +644,7 @@
     const v = b.dataset.consent;
     const before = readConsent();
     saveConsent(v); hideBanner();
-    if (v === "yes") loadPixel();
+    if (v === "yes") { loadPixel(); sendFormStart(); }
     else if (before === "yes") location.reload(); /* retire le pixel déjà chargé */
   }));
   document.querySelectorAll("[data-cookies]").forEach(b => b.addEventListener("click", showBanner));
@@ -668,7 +678,7 @@
     if (!slotsPromise) slotsPromise = loadSlots();
     if (step === 6) resetForm();
     show(step);
-    if (window.fbq) hpTrack("InitiateCheckout");
+    formOpened = true; sendFormStart();
   }
   function closeBooking(){
     bk.classList.remove("open"); document.body.style.overflow = "";
@@ -775,7 +785,7 @@
         if (j.ok){
           document.getElementById("bkFirst").textContent = payload.name.split(/\s+/)[0];
           document.getElementById("bkWhen").textContent = fmtLong.format(new Date(payload.start)).replace(":", "h");
-          hpTrack("Lead", { content_name: "Appel stratégique HP & CO", value: 0, currency: "EUR" });
+          if (!window.__hpLeadSent) window.__hpLeadSent = hpTrack("Lead", { content_name: "Appel stratégique HP & CO", value: 0, currency: "EUR" });
           show(6);
         } else if (j.error === "taken"){
           err(5,"Ce créneau vient d'être pris. Choisissez-en un autre.");
