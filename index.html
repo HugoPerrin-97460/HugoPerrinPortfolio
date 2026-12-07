@@ -1,14 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>hugo perrin, creative strategist</title>
-<meta name="description" content="Hugo Perrin is a creative strategist and media buyer scaling D2C brands internationally, psychology-driven creative, paid social, and conversion."/>
+<title>hp & co, agence de communication pour pme et tpe à la réunion</title>
+<meta name="description" content="HP & CO, agence de communication à La Réunion : vidéos, réseaux sociaux, publicité, site et avis Google pour les PME et TPE. Plus de visibilité, plus de clients, plus de réservations."/>
+<meta property="og:title" content="HP & CO, plus de clients pour les PME et TPE de La Réunion"/>
+<meta property="og:description" content="Un retour de 3x sur votre investissement, sinon vous ne nous gardez pas."/>
+<link rel="icon" href="images/hpco-logo.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --ink2:#161616;
+    --paper:#fafaf8;
+    --white:#ffffff;
+    --grey:#6b6b6b;
+    --line:#e3e1da;
+    --soft:#f1f0eb;
+    --sky:#6ab5eb;
+    --blue:#226cb9;
+    --violet:#6b489f;
+    --grad:linear-gradient(115deg,var(--sky) 0%,var(--blue) 50%,var(--violet) 100%);
+    --silver:linear-gradient(115deg,#ffffff 0%,#f3dbe6 38%,#e3b6ca 70%,#c9c3d6 100%);
+    --maxw:1240px;
+    --pad:clamp(16px,5vw,64px);
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--ink);color:var(--paper)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  section{padding:clamp(64px,9vw,112px) 0}
+
+  /* type */
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  h1,h2,h3{text-transform:lowercase;letter-spacing:-.03em;line-height:1.02}
+  h2{font-size:clamp(32px,4.6vw,54px);font-weight:300;margin-top:14px;max-width:22ch}
+  h2 b,h1 b{font-weight:800}
+  .hl{background:linear-gradient(transparent 64%,rgba(106,181,235,.45) 64%)}
+  .sub{color:var(--grey);font-size:clamp(16px,1.6vw,18px);max-width:56ch;margin-top:16px}
+  .center{text-align:center}
+  .center h2,.center .sub{margin-left:auto;margin-right:auto}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{background:var(--blue);border-color:var(--blue)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+  .btn-grad{background:var(--grad);color:var(--white);border:0;padding:16px 26px}
+  .btn-grad:hover{filter:brightness(1.08)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.88);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
+  .brand img{width:32px;height:32px;border-radius:7px;object-fit:cover}
+  .brand img.wordmark{width:auto;height:28px;border-radius:0;object-fit:contain}
+  .links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500;text-transform:lowercase;color:var(--grey)}
+  .links a:hover{color:var(--ink)}
+  .links .btn{padding:10px 16px;font-size:12px;color:var(--paper)}
+  @media(max-width:880px){.links a:not(.btn){display:none}}
+  .links .btn{white-space:nowrap}
+  @media(max-width:420px){.links .btn{padding:9px 12px;font-size:11px}.brand img.wordmark{height:24px}}
+
+  /* hero */
+  .hero{padding:clamp(64px,11vw,140px) 0 clamp(40px,6vw,72px)}
+  .hero h1{font-size:clamp(42px,7.4vw,100px);font-weight:300;line-height:.98;letter-spacing:-.045em;max-width:15ch;margin-top:20px}
+  .hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:clamp(17px,1.9vw,21px);color:#2c2c2c;max-width:46ch;margin-top:26px}
+  .ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--white);border:1px solid var(--line);padding:26px 22px 24px}
+  .stat .n{font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .stat .l{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+
+
+  /* featured case */
+  .feat{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .pill{display:inline-block;background:#e3eefa;color:var(--blue);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px}
+  .feat h2{font-weight:800;font-size:clamp(30px,3.8vw,46px);margin-top:18px}
+  .feat .sub{color:#2c2c2c}
+  .kpi{margin-top:26px;background:var(--ink2);color:var(--paper);display:grid;grid-template-columns:1fr 1fr}
+  .kpi > div{padding:22px 24px}
+  .kpi > div + div{border-left:1px solid #333}
+  .kpi .n{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpi .l{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a5a5a5}
+  .feat .btn{margin-top:24px}
+  .video{position:relative;aspect-ratio:16/10;background:#1b1b1b;overflow:hidden}
+  .video video,.video iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+  .video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 30% 20%,rgba(106,181,235,.35),transparent 55%),radial-gradient(circle at 80% 90%,rgba(107,72,159,.45),transparent 55%),#141414;color:#bdbdbd;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .video .play{width:68px;height:68px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+  .video .play::after{content:"";border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  @media(max-width:860px){.feat{grid-template-columns:1fr}}
+
+  /* comparison */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .col{padding:30px 28px 32px;border:1px solid var(--line);background:var(--white)}
+  .col.us{background:var(--ink2);color:var(--paper);border-color:var(--ink2);position:relative}
+  .col.us::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+  .col h3{font-size:22px;font-weight:800}
+  .col ul{list-style:none;margin-top:18px}
+  .col li{padding:13px 0 13px 30px;border-top:1px solid var(--line);position:relative;font-size:16px}
+  .col.us li{border-color:#2c2c2c}
+  .col li::before{position:absolute;left:0;top:13px;font-family:var(--mono);font-size:14px}
+  .col.them li{color:var(--grey)}
+  .col.them li::before{content:"×";color:#b3b1a9}
+  .col.us li::before{content:"✓";color:var(--sky)}
+  @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .card{background:var(--ink2);border:1px solid var(--ink2);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(34,108,185,.7)}
+  .card .head{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--ink2);margin:-1px -1px 0;padding:18px 22px;min-height:84px}
+  .ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+  .ico svg{display:block;width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:21px;font-weight:800;color:var(--ink)}
+  .card p{font-size:15px;color:#b4b4b4;padding:22px 22px 26px}
+  @media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.svc{grid-template-columns:1fr}}
+
+  /* stages */
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .stage{border:1px solid var(--line);background:var(--white);padding:30px 28px}
+  .stage .ph-n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .stage h3{font-size:26px;font-weight:800;margin:10px 0 8px}
+  .stage p{color:var(--grey);font-size:15px}
+  .stage ul{list-style:none;margin-top:16px}
+  .stage li{padding:10px 0 10px 22px;border-top:1px solid var(--line);position:relative;font-size:15px}
+  .stage li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;background:var(--grad)}
+  @media(max-width:760px){.stages{grid-template-columns:1fr}}
+
+  /* industries */
+  .ind{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
+  .tile{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1b1b1b;color:var(--white);display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%);transition:opacity .3s}
+  .tile::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;mix-blend-mode:multiply;transition:opacity .4s;z-index:1}
+  .tile:hover img{transform:scale(1.06)}
+  .tile:hover::before{opacity:.55}
+  .tile .k,.tile h3{position:relative;z-index:2}
+  .tile .k{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.85)}
+  .tile h3{font-size:clamp(17px,1.8vw,22px);font-weight:800;line-height:1.1}
+  @media(max-width:960px){.ind{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.ind{grid-template-columns:1fr 1fr}}
+
+  /* results */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+  .r{position:relative;background:var(--ink2);padding:40px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+  .r .sector{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--white);color:var(--ink);border:1px solid var(--ink);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;white-space:nowrap}
+  .r .brand-name{color:var(--paper);font-size:21px;font-weight:500;letter-spacing:-.01em}
+  .r .win{background:rgba(243,219,230,.08);border:1px solid rgba(243,219,230,.22);padding:12px 18px;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .r .win span{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .r .pic{width:100%;aspect-ratio:16/10;overflow:hidden;background:#222;margin-top:auto}
+  .r .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .r:hover .pic img{transform:scale(1.04)}
+  .r .rlink{margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f3dbe6;border-bottom:1px solid rgba(243,219,230,.4);padding-bottom:3px;transition:color .2s,border-color .2s}
+  .r .rlink:hover{color:var(--white);border-color:var(--white)}
+  @media(max-width:900px){.res{grid-template-columns:1fr;gap:34px}}
+
+  /* founder */
+  .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:center}
+  .founder img{aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--soft)}
+  .founder h2{font-size:clamp(28px,3.6vw,44px)}
+  .founder p{margin-top:18px;color:#2c2c2c;max-width:56ch}
+  .founder .lk{display:inline-block;margin-top:22px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px;text-transform:lowercase}
+  @media(max-width:820px){.founder{grid-template-columns:1fr}.founder img{max-width:340px}}
+
+  /* faq */
+  .faq{max-width:860px;margin:36px auto 0;border-top:1px solid var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);font-size:20px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:12px;color:#2f2f2f;max-width:70ch}
+
+  /* closing */
+  .close{background:var(--ink2);color:var(--paper);text-align:center}
+  .close h2{font-size:clamp(34px,5.4vw,66px);max-width:20ch;margin:0 auto}
+  .close .mark{background:linear-gradient(transparent 58%,var(--blue) 58%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .close p{color:#b9b9b9;max-width:62ch;margin:24px auto 34px;font-size:17px}
+
+  footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #222}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+  .foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6d6d6;margin-bottom:14px;font-weight:500}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .foot a:hover{color:var(--paper)}
+  .foot .tagline{margin-top:14px;font-size:15px;max-width:32ch}
+  .legal{border-top:1px solid #222;padding-top:22px;padding-bottom:28px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+  /* cookie banner */
+  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:130;max-width:720px;margin:0 auto;background:var(--ink2);color:#d6d6d6;padding:22px 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);display:none}
+  .cookie.show{display:block}
+  .cookie::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+  .cookie p{font-size:14.5px;line-height:1.55}
+  .cookie p b{color:var(--paper)}
+  .cookie a{color:var(--sky);text-decoration:underline}
+  .cookie .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .cookie button{flex:1 1 160px;font:inherit;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:13px 18px;cursor:pointer;border:1px solid var(--paper);transition:background .2s,color .2s}
+  .cookie .no{background:transparent;color:var(--paper)}
+  .cookie .no:hover,.cookie .yes:hover{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+  .cookie .yes{background:var(--paper);color:var(--ink)}
+  .legal button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:underline;margin-left:14px}
+  .legal button:hover,.legal a:hover{color:var(--paper)}
+
+  /* booking modal */
+  .bk{position:fixed;inset:0;z-index:120;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+  .bk.open{display:flex}
+  .bk-box{position:relative;width:100%;max-width:760px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+  .bk-bar{height:4px;background:var(--line)}
+  .bk-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .35s ease}
+  .bk-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0}
+  .bk-top button{background:none;border:0;font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);cursor:pointer;padding:6px}
+  .bk-top button:hover{color:var(--ink)}
+  .bk-top .x{font-size:22px;line-height:1;letter-spacing:0}
+  .bk-step{display:none;padding:clamp(28px,6vw,64px) clamp(20px,6vw,64px) clamp(32px,6vw,56px)}
+  .bk-step.on{display:block;animation:bkin .35s ease}
+  @keyframes bkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .bk-q{display:flex;gap:12px;align-items:flex-start}
+  .bk-n{flex:0 0 auto;margin-top:6px;width:22px;height:22px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+  .bk-q h3{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;text-transform:none}
+  .bk-q h3 i{color:var(--blue);font-style:normal}
+  .bk-hint{margin:8px 0 0 34px;color:var(--grey);font-size:15px}
+  .bk-body{margin:26px 0 0 34px}
+  .bk-in{width:100%;font:inherit;font-size:clamp(20px,2.6vw,26px);border:0;border-bottom:2px solid #cfcdc5;background:transparent;padding:8px 2px;outline:none;color:var(--ink)}
+  .bk-in:focus{border-color:var(--blue)}
+  .bk-err{min-height:22px;margin-top:10px;color:#c0392b;font-size:14px}
+  .bk-actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .bk-actions .hint{font-family:var(--mono);font-size:11px;color:var(--grey);letter-spacing:.06em}
+  .bk-btn{font:inherit;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,border-color .2s}
+  .bk-btn:hover{background:var(--blue);border-color:var(--blue)}
+  .bk-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink);border-color:var(--ink)}
+  .bk-btn.ghost{background:transparent;color:var(--ink)}
+  .bk-btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .bk-choices{display:flex;flex-direction:column;gap:10px;max-width:420px}
+  .bk-choice{display:flex;align-items:center;gap:12px;font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+  .bk-choice:hover{border-color:var(--ink)}
+  .bk-choice.sel{border-color:var(--blue);background:#eef5fc}
+  .bk-choice b{flex:0 0 auto;width:24px;height:24px;border:1px solid #cfcdc5;display:grid;place-items:center;font-family:var(--mono);font-size:11px;background:var(--white)}
+  .bk-choice.sel b{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .bk-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .bk-day{flex:0 0 auto;font:inherit;text-align:center;padding:10px 12px;min-width:74px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink)}
+  .bk-day small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+  .bk-day strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .bk-day.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .bk-day.sel small{color:#bdbdbd}
+  .bk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:16px}
+  .bk-slot{font:inherit;font-weight:600;padding:11px 0;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink)}
+  .bk-slot:hover{border-color:var(--ink)}
+  .bk-slot.sel{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .bk-tz{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--grey);text-transform:uppercase}
+  .bk-load{color:var(--grey);font-size:15px;padding:12px 0}
+  .bk-legal{margin-top:22px;font-size:12.5px;color:var(--grey);max-width:56ch}
+  .bk-legal a{color:var(--grey)}
+  .bk-done{text-align:center}
+  .bk-done .big{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:14px 0 12px}
+  .bk-done .when{display:inline-block;background:var(--ink2);color:var(--paper);padding:14px 20px;font-weight:700;font-size:18px;margin:8px 0 16px}
+  .bk-done p{color:#2c2c2c;max-width:46ch;margin:0 auto}
+  .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  @media(max-width:600px){.bk{padding:0}.bk-box{max-height:100vh;height:100%;border:0}.bk-body,.bk-hint{margin-left:0}}
+</style>
 <!-- PostHog (EU, sans cookie) -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -16,117 +284,536 @@ posthog.init('phc_s9iThXaGmV6REScLPq6FhiPfCdgeGdBToKjTQ6EHprZX',{api_host:'https
 </script>
 </head>
 <body>
+
 <header>
-  <nav>
-    <a class="brand" href="index.html">hugo perrin<span>, creative strategist</span></a>
-    <div class="navlinks">
-      <a href="index.html" class="active">work</a>
-      <a href="about.html">about</a>
-      <a href="resume.pdf" download>resume</a>
+  <nav class="wrap">
+    <a class="brand" href="#top" aria-label="HP & CO, accueil"><img class="wordmark" src="images/hpco-logo-wordmark.png" alt="HP & CO"/></a>
+    <div class="links">
+      <a href="#services">services</a>
+      <a href="#secteurs">secteurs</a>
+      <a href="#resultats">résultats</a>
+      <a href="#faq">faq</a>
+      <a class="btn btn-ink" href="#contact" data-book>prendre rendez-vous</a>
     </div>
   </nav>
 </header>
-<main>
-<section class="view active">
 
-    <div class="hero">
-      <p class="eyebrow reveal">as a great man once said</p>
-      <h1 class="reveal">"advertising is like <em>poison gas."</em></h1>
-      <p class="sub reveal">It spreads, it sticks, and you can't look away. I'm Hugo Perrin, creative strategist & media buyer. I pair consumer psychology with paid media to scale D2C brands internationally: creative frameworks grounded in data, from customer pain points to iterative testing matrices, always pushing ROAS without flattening the brand.</p>
-      <div class="meta reveal">
-        <span>based in <b>réunion</b> · open to v.i.e worldwide</span>
-        <span>fr · en · es</span>
-        <span><b>€1.3m</b> revenue generated</span>
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">pour les pme et tpe de la réunion</p>
+      <h1 class="reveal">l'agence qui transforme vos vues <b>en clients.</b></h1>
+      <p class="sub reveal">Vidéos, réseaux sociaux, publicité et site : on s'occupe de votre communication, vous vous occupez de vos clients.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-ink" href="#contact" data-book>prendre rendez-vous →</a>
+        <a class="btn btn-line" href="#resultats">voir nos résultats</a>
       </div>
     </div>
-    <div class="band reveal">
-      <div><div class="n">€1.3M</div><div class="l">revenue generated</div></div>
-      <div><div class="n">€425K+</div><div class="l">ad spend managed</div></div>
-      <div><div class="n">6</div><div class="l">d2c brands launched</div></div>
-      <div><div class="n">3</div><div class="l">markets · fr / dach / nordics</div></div>
-    </div>
-    <div class="work-head reveal">
-      <h2>selected work</h2>
-      <span class="eyebrow">2023 — 2026</span>
-    </div>
-    <div class="grid">
-    <a class="tile reveal" href="bobiotics.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/bobiotics-hero.png" alt="bobiotics / purebob" onerror="this.replaceWith(window.__phEl('bobiotics / purebob hero','bobiotics-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">01 · go-to-market · dach</span>
-        <h3>bobiotics / purebob</h3>
-        <p>Led the German-market launch of a dog supplement brand, positioning, angles, art direction and the first acquisition spend.</p>
-        <div class="tags"><span>creative strategy</span><span>art direction</span><span>meta ads</span><span>dach</span></div>
-      </div>
-    </a>
-    <a class="tile reveal" href="atelierramatuelle.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/atelierramatuelle-hero.png" alt="atelierramatuelle" onerror="this.replaceWith(window.__phEl('atelierramatuelle hero','atelierramatuelle-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">02 · beauty tech & wellness · co-founder</span>
-        <h3>atelierramatuelle</h3>
-        <p>Co-founded a beauty tech brand on the Norwegian market, €800k in revenue, built on local positioning and a creator machine when paid channels got expensive.</p>
-        <div class="tags"><span>head of marketing</span><span>€800k revenue</span><span>norway</span><span>creator outreach</span></div>
-      </div>
-    </a>
-    <a class="tile reveal" href="solvfjord.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/solvfjord-hero.png" alt="sølvfjord" onerror="this.replaceWith(window.__phEl('sølvfjord hero','solvfjord-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">03 · connected watches · founder</span>
-        <h3>sølvfjord</h3>
-        <p>Bootstrapped a connected-watch brand in Norway, €300k in sales on €90k spend, in a market whose language I don't even speak.</p>
-        <div class="tags"><span>founder</span><span>norway</span><span>meta · snapchat</span><span>aggressive scaling</span></div>
-      </div>
-    </a>
-    <a class="tile reveal" href="taeppstars.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/proestrellas-hero.png" alt="tæppstars" onerror="this.replaceWith(window.__phEl('tæppstars hero','proestrellas-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">04 · review-tech · head of growth</span>
-        <h3>tæppstars</h3>
-        <p>Led growth for an NFC/QR review-collection startup, built the system, the brand, and €25k in revenue plus €2k MRR via targeted Meta Ads.</p>
-        <div class="tags"><span>co-founder</span><span>head of growth</span><span>meta ads</span><span>pmf</span></div>
-      </div>
-    </a>
-    <a class="tile reveal" href="oslowuff.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/oslowuff-hero.png" alt="oslowuff" onerror="this.replaceWith(window.__phEl('oslowuff hero','oslowuff-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">05 · d2c personalized pet products · consultant</span>
-        <h3>oslowuff</h3>
-        <p>Advised an investor launching personalized pet products in Norway, €150k revenue, powered by a micro-seeding machine that made awareness, social proof and content almost free.</p>
-        <div class="tags"><span>consultant</span><span>micro-seeding</span><span>norway</span><span>meta · snapchat</span></div>
-      </div>
-    </a>
-    <a class="tile reveal" href="magnette.html">
-      <span class="arrow">↗</span>
-      <div class="thumb"><img src="images/magnette-hero.png" alt="magnette" onerror="this.replaceWith(window.__phEl('magnette hero','magnette-hero.png',false))"></div>
-      <div class="body">
-        <span class="num">06 · d2c homeware · founder</span>
-        <h3>magnette</h3>
-        <p>My own magnetic towel brand, tested in Réunion at €3.40 CPMs before a France launch, built on diversity, good mood and storytelling.</p>
-        <div class="tags"><span>founder</span><span>réunion → france</span><span>micro-seeding</span><span>storytelling</span></div>
-      </div>
-    </a></div>
-</section>
-</main>
-<footer>
-  <div class="foot">
-    <div>
-      <h3>let's build<br/>something that scales.</h3>
-      <div class="fl">
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener">linkedin ↗</a>
-        <a href="resume.pdf" download>resume ↗</a>
-      </div>
-    </div>
-    <div class="col2">
-      <a class="mail" href="mailto:hp.hugoperrinpro@gmail.com">hp.hugoperrinpro@gmail.com</a>
-      <div class="fl" style="justify-content:flex-end"><span>réunion · worldwide</span></div>
+  </section>
+
+  <!-- 2. STATS -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="n">1,3 M€</div><div class="l">de chiffre d'affaires généré</div></div>
+      <div class="stat reveal"><div class="n">425 k€+</div><div class="l">de budget publicitaire piloté</div></div>
+      <div class="stat reveal"><div class="n">10 M</div><div class="l">de vues cumulées</div></div>
+      <div class="stat reveal"><div class="n">6</div><div class="l">marques e-commerce lancées</div></div>
     </div>
   </div>
+
+  <!-- 4. FEATURED CASE: GUYAJEUX -->
+  <section>
+    <div class="wrap feat">
+      <div class="reveal">
+        <span class="pill">cas client · guyajeux saint-paul</span>
+        <h2>guyajeux a atteint son objectif du mois dès le 15.</h2>
+        <p class="sub">Une boutique de jeux de société, une nouvelle stratégie de contenu, et un chiffre d'affaires mensuel bouclé en deux semaines.</p>
+        <div class="kpi">
+          <div><div class="n">15 k€</div><div class="l">objectif mensuel atteint le 15</div></div>
+          <div><div class="n">80 k</div><div class="l">vues sur une seule vidéo</div></div>
+        </div>
+        <a class="btn btn-ink" href="https://www.instagram.com/guyajeux_saintpaul/" target="_blank" rel="noopener">voir leur instagram →</a>
+      </div>
+      <!-- Vidéo Guyajeux (Google Drive, partagée "tous ceux qui ont le lien") -->
+      <div class="video reveal">
+        <iframe src="https://drive.google.com/file/d/1zk5a9Qlctv-J1XzsWsBoVmh8V3buVf3c/preview" title="Vidéo Guyajeux" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPARISON -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow reveal">pourquoi nous</p>
+      <h2 class="reveal">ils comptent les likes. <b>nous, on compte les clients.</b></h2>
+      <div class="cmp">
+        <div class="col them reveal">
+          <h3>l'agence classique</h3>
+          <ul>
+            <li>Des visuels statiques qui se ressemblent</li>
+            <li>Un rapport de likes chaque mois</li>
+            <li>Un engagement de 6 ou 12 mois</li>
+            <li>Un budget pub dépensé sans contrôle</li>
+            <li>Votre site, ce n'est pas son problème</li>
+          </ul>
+        </div>
+        <div class="col us reveal">
+          <h3>hp & co</h3>
+          <ul>
+            <li>Des vidéos avec une histoire et de l'émotion</li>
+            <li>Des objectifs en clients et en réservations</li>
+            <li>Payé à la semaine au démarrage</li>
+            <li>Des tests à petit budget, coupés s'ils ne marchent pas</li>
+            <li>Site, réservation et avis Google inclus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow reveal">services</p>
+      <h2 class="reveal">tout ce qui fait venir <b>des clients.</b></h2>
+      <div class="svc">
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-3v10l-4-3"/></svg></div><h3>contenu & vidéos</h3></div>
+          <p>Des vidéos et publications pensées pour arrêter le scroll, planifiées chaque mois.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div><h3>publicité</h3></div>
+          <p>Meta, Instagram et TikTok Ads pour remplir les jours creux et vos événements.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19"/><path d="M6 6.5h.01M8.5 6.5h.01"/></svg></div><h3>site web</h3></div>
+          <p>Création ou refonte du site, pour que vos clients arrivent au bon endroit : prise de rendez-vous, site e-commerce, devis automatique…</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div><h3>seo + aio (référencement ia)</h3></div>
+          <p>Apparaître sur Google, et être recommandé par ChatGPT quand vos clients cherchent votre métier.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></div><h3>fidélisation</h3></div>
+          <p>Emails, SMS, retargeting et plaques d'avis Google : vos clients reviennent, et ils parlent de vous.</p>
+        </article>
+        <article class="card reveal">
+          <div class="head"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><h3>b2b / génération de prospects</h3></div>
+          <p>Trouver et contacter les entreprises qui ont besoin de vous : listes de prospects, emails et relances.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STAGES -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow reveal">pour qui</p>
+      <h2 class="reveal">où en êtes-vous <b>aujourd'hui ?</b></h2>
+      <div class="stages">
+        <div class="stage reveal">
+          <span class="ph-n">étape 1 · se faire connaître</span>
+          <h3>vous démarrez</h3>
+          <p>Vous avez un bon produit, mais peu de monde le sait.</p>
+          <ul>
+            <li>Peu ou pas de présence sur les réseaux</li>
+            <li>Moins d'avis Google que vos concurrents</li>
+            <li>Pas de site, ou un site qui ne sert à rien</li>
+          </ul>
+        </div>
+        <div class="stage reveal">
+          <span class="ph-n">étape 2 · accélérer</span>
+          <h3>vous voulez plus</h3>
+          <p>Les clients viennent, mais pas assez souvent ni assez régulièrement.</p>
+          <ul>
+            <li>Des jours creux en semaine</li>
+            <li>Des clients qui ne reviennent pas</li>
+            <li>Trop de messages pour y répondre seul</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INDUSTRIES -->
+  <section id="secteurs">
+    <div class="wrap">
+      <p class="eyebrow reveal">secteurs</p>
+      <h2 class="reveal">la communication des entreprises <b>de l'île.</b></h2>
+      <div class="ind">
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1610057052613-bb574bb4e4c9?auto=format&fit=crop&w=900&q=70" alt="Commerçante derrière son comptoir" loading="lazy"/><span class="k">01</span><h3>commerces & boutiques</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1517638851339-a711cfcf3279?auto=format&fit=crop&w=900&q=70" alt="Serveur avec un plateau dans un bar" loading="lazy"/><span class="k">02</span><h3>restaurants & cafés</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1743657106173-65fc69fa0923?auto=format&fit=crop&w=900&q=70" alt="Bateau sur une eau turquoise" loading="lazy"/><span class="k">03</span><h3>tourisme & loisirs</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1664549760921-2198b054a592?auto=format&fit=crop&w=900&q=70" alt="Coiffure dans un salon de beauté" loading="lazy"/><span class="k">04</span><h3>beauté & bien-être</h3></div>
+        <div class="tile reveal"><img src="https://images.unsplash.com/photo-1721222204126-e7042f2893b1?auto=format&fit=crop&w=900&q=70" alt="Maison moderne avec piscine" loading="lazy"/><span class="k">05</span><h3>immobilier & voyages</h3></div>
+        <div class="tile reveal"><img src="images/atelierramatuelle-hero.png" alt="Landing page e-commerce AtelierRamatuelle" loading="lazy"/><span class="k">06</span><h3>e-commerce</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RESULTS -->
+  <section id="resultats" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow reveal">résultats</p>
+      <h2 class="reveal">on ne montre pas des logos. <b>on montre ce qui s'est passé.</b></h2>
+      <div class="res">
+        <div class="r reveal">
+          <span class="sector">e-commerce</span>
+          <div class="brand-name">atelier ramatuelle</div>
+          <div class="win"><span>28 k€ en 24 h</span></div>
+          <div class="pic"><img src="images/atelierramatuelle-hero.png" alt="AtelierRamatuelle" loading="lazy"/></div>
+          <a class="rlink" href="candidat.html">projets e-commerce →</a>
+        </div>
+        <div class="r reveal">
+          <span class="sector">bar à jeux</span>
+          <div class="brand-name">guyajeux</div>
+          <div class="win"><span>le ca cible du mois atteint dès le 15</span></div>
+          <div class="pic"><img src="images/guyajeux-result.jpg" alt="Jeux de société Guyajeux" loading="lazy"/></div>
+          <a class="rlink" href="https://www.instagram.com/p/DgcAOf9BFv-/" target="_blank" rel="noopener">voir l'étude de cas ↗</a>
+        </div>
+        <div class="r reveal">
+          <span class="sector">viralité</span>
+          <div class="brand-name">magnette</div>
+          <div class="win"><span>500 k vues</span></div>
+          <div class="pic"><img src="images/magnette-hero.png" alt="La Magnette" loading="lazy"/></div>
+          <a class="rlink" href="https://www.instagram.com/reel/DZzeNVaxKzr/" target="_blank" rel="noopener">voir la vidéo ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOUNDER -->
+  <section style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap founder">
+      <img class="reveal" src="images/hpco-hugo.jpg" alt="Hugo Perrin, fondateur de HP & CO" loading="lazy"/>
+      <div class="reveal">
+        <p class="eyebrow">pourquoi hp & co existe</p>
+        <h2>l'agence qui pense <b>comme un chef d'entreprise.</b></h2>
+        <p>Hello, je suis Hugo, le créateur de HP & CO. J'ai lancé plusieurs marques e-commerce en France et en Norvège. Je sais ce que vaut chaque euro dépensé en communication, pour que vous ayez le meilleur retour sur investissement.</p>
+        <a class="lk" href="candidat.html">voir le portfolio e-commerce →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="reveal center" style="margin:0 auto"><b>questions fréquentes</b></h2>
+      <div class="faq">
+        <details class="reveal"><summary>Et si ça ne marche pas au début ?</summary><p>Au démarrage, vous payez à la semaine, avec -33 % sur les trois premières semaines. On vise un premier résultat rapide pour chaque client.</p></details>
+        <details class="reveal"><summary>J'ai peur de me ruiner en publicité.</summary><p>On teste avec quelques dizaines d'euros sur quelques jours. Si les chiffres ne suivent pas, on coupe tout de suite.</p></details>
+        <details class="reveal"><summary>Est-ce que la mise à jour du site est incluse ?</summary><p>Oui. Nous pouvons modifier directement votre site selon la meilleure stratégie pour votre entreprise : prise de rendez-vous, devis automatique, e-commerce, référencement SEO et IA, et bien plus encore.</p></details>
+        <details class="reveal"><summary>Comment ça se passe quand on travaille ensemble ?</summary><p>Nous travaillons à un rythme soutenu, avec un rendez-vous régulier pour faire le point et ajuster la stratégie. Plutôt qu'une feuille de route marketing rigide, nous saisissons les opportunités et activons rapidement les bons leviers, pour que vous voyiez de vrais résultats.</p></details>
+        <details class="reveal"><summary>Je n'ai aucune idée de contenu.</summary><p>C'est notre travail : une stratégie de contenu construite à partir de ce qui marche déjà chez vos concurrents et ailleurs.</p></details>
+        <details class="reveal"><summary>Je vais recevoir plus de messages, comment suivre ?</summary><p>On peut mettre en place une IA qui connaît vos informations et répond aux questions fréquentes en DM.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CLOSING -->
+  <section class="close" id="contact">
+    <div class="wrap">
+      <h2 class="reveal" style="font-weight:300">un retour de <b class="mark">3x sur votre investissement</b>, sinon vous ne nous gardez pas.</h2>
+      <p class="reveal">C'est le standard que nous nous fixons. Nous visons un succès rapide, pour que vous voyiez vite les résultats de notre collaboration. HP & CO crée un impact durable pour votre entreprise : plus de visibilité, plus de clients, plus de réservations.</p>
+      <a class="btn btn-grad reveal" href="#" data-book>prendre rendez-vous →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" style="color:var(--paper)"><img src="images/hpco-logo.png" alt=""/>hp & co</a>
+      <p class="tagline">Contenu · Publicité · Croissance. L'agence de communication des PME et TPE de La Réunion.</p>
+    </div>
+    <div>
+      <h4>services</h4>
+      <ul><li><a href="#services">contenu & vidéos</a></li><li><a href="#services">publicité</a></li><li><a href="#services">site web</a></li><li><a href="#services">seo + aio</a></li></ul>
+    </div>
+    <div>
+      <h4>agence</h4>
+      <ul><li><a href="#resultats">résultats</a></li><li><a href="#secteurs">secteurs</a></li><li><a href="#faq">faq</a></li><li><a href="candidat.html">portfolio</a></li></ul>
+    </div>
+    <div>
+      <h4>contact</h4>
+      <ul><li><a href="#contact" data-book>prendre rendez-vous</a></li><li><a href="mailto:hugoperrinpro@gmail.com">email</a></li><li><a href="tel:+262692560451">0692 56 04 51</a></li><li><a href="https://www.linkedin.com/in/hugo-perrin-a75b76275" target="_blank" rel="noopener">linkedin ↗</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap legal">© hp & co · saint-paul, la réunion <a href="confidentialite.html" style="margin-left:14px;text-decoration:underline">mentions légales</a><button type="button" data-cookies>gérer les cookies</button></div>
 </footer>
-<script src="script.js"></script>
+
+
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous">
+  <div class="bk-box">
+    <div class="bk-bar"><i id="bkBar"></i></div>
+    <div class="bk-top"><button type="button" id="bkBack">← retour</button><button type="button" class="x" id="bkClose" aria-label="Fermer">×</button></div>
+    <form id="bkForm" novalidate autocomplete="on">
+      <input class="bk-hp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+
+      <div class="bk-step" data-step="1">
+        <div class="bk-q"><span class="bk-n">1</span><h3>Quel est votre nom ?<i>*</i></h3></div>
+        <div class="bk-body">
+          <input class="bk-in" name="name" type="text" placeholder="Répondez ici…" autocomplete="name" maxlength="100"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><span class="hint">appuyez sur entrée ↵</span></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="2">
+        <div class="bk-q"><span class="bk-n">2</span><h3>Quelle est votre adresse e-mail ?<i>*</i></h3></div>
+        <p class="bk-hint">On vous y envoie la confirmation et le lien de l'appel.</p>
+        <div class="bk-body">
+          <input class="bk-in" name="email" type="email" placeholder="nom@exemple.com" autocomplete="email" maxlength="200"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><span class="hint">appuyez sur entrée ↵</span></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="3">
+        <div class="bk-q"><span class="bk-n">3</span><h3>Quel est le chiffre d'affaires mensuel de votre entreprise ?<i>*</i></h3></div>
+        <div class="bk-body">
+          <div class="bk-choices" id="bkRevenue"></div>
+          <div class="bk-err"></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="4">
+        <div class="bk-q"><span class="bk-n">4</span><h3>Quel est le site web de votre entreprise ?</h3></div>
+        <p class="bk-hint">Facultatif. Une page Instagram ou Facebook marche aussi.</p>
+        <div class="bk-body">
+          <input class="bk-in" name="website" type="text" placeholder="https://" autocomplete="url" maxlength="200"/>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="button" data-next>ok</button><button class="bk-btn ghost" type="button" data-skip>passer</button></div>
+        </div>
+      </div>
+
+      <div class="bk-step" data-step="5">
+        <div class="bk-q"><span class="bk-n">5</span><h3>Réservez votre appel stratégique gratuit de 25 minutes<i>*</i></h3></div>
+        <div class="bk-body">
+          <div id="bkCal"><div class="bk-load">Chargement des créneaux…</div></div>
+          <div class="bk-err"></div>
+          <div class="bk-actions"><button class="bk-btn" type="submit" id="bkSubmit" disabled>confirmer le rendez-vous</button></div>
+          <p class="bk-legal">Vos réponses servent uniquement à préparer notre appel. <a href="confidentialite.html" target="_blank">Confidentialité</a></p>
+        </div>
+      </div>
+
+      <div class="bk-step bk-done" data-step="6">
+        <p class="eyebrow">c'est confirmé</p>
+        <div class="big">À très vite, <span id="bkFirst"></span> !</div>
+        <div class="when" id="bkWhen"></div>
+        <p>Un email de confirmation vient de vous être envoyé, avec le lien de l'appel. L'invitation arrive aussi dans votre agenda.</p>
+        <div class="bk-actions" style="justify-content:center"><button class="bk-btn" type="button" id="bkDoneClose">fermer</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
+  <p><b>On utilise des cookies publicitaires.</b> Avec votre accord, le pixel Meta mesure les visites et les demandes de rendez-vous pour améliorer nos publicités. Sans votre accord, rien n'est déposé. <a href="confidentialite.html">En savoir plus</a></p>
+  <div class="row"><button class="no" type="button" data-consent="no">Refuser</button><button class="yes" type="button" data-consent="yes">Accepter</button></div>
+</div>
+
+
+<script>
+  /* ---------- Consentement cookies + pixel Meta ----------
+     Le pixel ne se charge qu'après "Accepter". Choix gardé 6 mois. */
+  const PIXEL_ID = "1365197195588071";
+  const CONSENT_KEY = "hpco_consent";
+  const SIX_MONTHS = 1000*60*60*24*182;
+  function readConsent(){ try{ const c=JSON.parse(localStorage.getItem(CONSENT_KEY)); if(c && Date.now()-c.t < SIX_MONTHS) return c.v; }catch(e){} return null; }
+  function saveConsent(v){ try{ localStorage.setItem(CONSENT_KEY, JSON.stringify({v:v,t:Date.now()})); }catch(e){} }
+  function loadPixel(){
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  /* Événements pixel. custom = true pour un événement personnalisé (ex. FormStart). */
+  window.hpTrack = function(evt, params, custom){
+    if (readConsent()!=="yes" || !window.fbq) return false;
+    fbq(custom ? 'trackCustom' : 'track', evt, params||{});
+    return true;
+  };
+  /* "Formulaire commencé" : envoyé une fois par visite, à l'ouverture du formulaire.
+     Si le visiteur accepte les cookies après avoir ouvert le formulaire, il part à ce moment-là. */
+  let formOpened = false, formStartSent = false;
+  function sendFormStart(){
+    if (formOpened && !formStartSent && hpTrack("FormStart", { content_name: "Appel stratégique HP & CO" }, true)) formStartSent = true;
+  }
+  const banner = document.getElementById("cookie");
+  function showBanner(){ banner.classList.add("show"); }
+  function hideBanner(){ banner.classList.remove("show"); }
+  document.querySelectorAll("[data-consent]").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.consent;
+    const before = readConsent();
+    saveConsent(v); hideBanner();
+    if (v === "yes") { loadPixel(); sendFormStart(); }
+    else if (before === "yes") location.reload(); /* retire le pixel déjà chargé */
+  }));
+  document.querySelectorAll("[data-cookies]").forEach(b => b.addEventListener("click", showBanner));
+  const c = readConsent();
+  if (c === "yes") loadPixel(); else if (c === null) showBanner();
+</script>
+<script>
+  /* Lien de réservation (Calendly, Cal.com...) : collez-le entre les guillemets.
+     Tant qu'il est vide, les boutons ouvrent un email pré-rempli. */
+  /* ---------- Prise de rendez-vous ----------
+     BOOKING_API = URL de l'application web Google Apps Script (se termine par /exec).
+     Tant qu'elle est vide, les boutons ouvrent un email pré-rempli. */
+  const BOOKING_API = "https://script.google.com/macros/s/AKfycbyowgPdbP48cNgdHXLEXhU4ruCmAQlJM00oU7zTcRus3A8rbsymxOLgdiYV-myOyeAtbg/exec";
+  const fallback = "mailto:hugoperrinpro@gmail.com?subject=" + encodeURIComponent("Rendez-vous HP & CO");
+  const REVENUES = ["Moins de 5 000 €","De 5 000 € à moins de 15 000 €","De 15 000 € à moins de 35 000 €","De 35 000 € à moins de 50 000 €","50 000 € ou plus"];
+  const bk = document.getElementById("bk"), form = document.getElementById("bkForm");
+  const steps = [...form.querySelectorAll(".bk-step")];
+  const data = { revenue:"", start:"" };
+  let step = 1, slotsPromise = null, lastFocus = null;
+
+  document.querySelectorAll("[data-book]").forEach(a => {
+    if (!BOOKING_API) { a.href = fallback; return; }
+    a.href = "#rendez-vous";
+    a.addEventListener("click", e => { e.preventDefault(); openBooking(); });
+  });
+  if (BOOKING_API && location.hash === "#rendez-vous") openBooking();
+
+  function openBooking(){
+    lastFocus = document.activeElement;
+    bk.classList.add("open"); document.body.style.overflow = "hidden";
+    if (!slotsPromise) slotsPromise = loadSlots();
+    if (step === 6) resetForm();
+    show(step);
+    formOpened = true; sendFormStart();
+    if (!window.__phStart){ window.__phStart = true; posthog.capture("form_start"); }
+  }
+  function closeBooking(){
+    bk.classList.remove("open"); document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function resetForm(){ form.reset(); data.revenue = ""; data.start = ""; step = 1; slotsPromise = loadSlots(); form.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel")); }
+  function show(n){
+    step = n;
+    steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
+    document.getElementById("bkBar").style.width = Math.min(100, (n-1)/5*100) + "%";
+    document.getElementById("bkBack").style.visibility = (n > 1 && n < 6) ? "visible" : "hidden";
+    const inp = steps[n-1].querySelector("input.bk-in");
+    if (inp) setTimeout(() => inp.focus(), 60);
+    if (n === 5) renderSlots();
+    if (bk.classList.contains("open")) posthog.capture("form_step", { step: n });
+  }
+  function err(n, msg){ steps[n-1].querySelector(".bk-err").textContent = msg || ""; }
+  function validate(n){
+    if (n === 1){ const v = form.name.value.trim(); if (v.length < 2){ err(1,"Merci d'indiquer votre nom."); return false; } }
+    if (n === 2){ const v = form.email.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ err(2,"Cette adresse e-mail ne semble pas valide."); return false; } }
+    if (n === 3 && !data.revenue){ err(3,"Choisissez une réponse."); return false; }
+    err(n,""); return true;
+  }
+  function next(){ if (validate(step)) show(step + 1); }
+
+  form.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", next));
+  form.querySelector("[data-skip]").addEventListener("click", () => { form.website.value = ""; show(5); });
+  document.getElementById("bkBack").addEventListener("click", () => { if (step > 1) show(step - 1); });
+  document.getElementById("bkClose").addEventListener("click", closeBooking);
+  document.getElementById("bkDoneClose").addEventListener("click", closeBooking);
+  bk.addEventListener("click", e => { if (e.target === bk) closeBooking(); });
+  document.addEventListener("keydown", e => {
+    if (!bk.classList.contains("open")) return;
+    if (e.key === "Escape") return closeBooking();
+    if (step === 3 && /^[a-eA-E]$/.test(e.key)) { pickRevenue("abcde".indexOf(e.key.toLowerCase())); return; }
+    if (e.key === "Enter" && step < 5 && e.target.tagName !== "BUTTON") { e.preventDefault(); next(); }
+  });
+
+  /* Question 3 : choix A–E */
+  const rev = document.getElementById("bkRevenue");
+  REVENUES.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bk-choice";
+    b.innerHTML = "<b>" + "ABCDE"[i] + "</b>" + r;
+    b.addEventListener("click", () => pickRevenue(i));
+    rev.appendChild(b);
+  });
+  function pickRevenue(i){
+    data.revenue = REVENUES[i];
+    [...rev.children].forEach((c, j) => c.classList.toggle("sel", j === i));
+    err(3,""); setTimeout(() => show(4), 280);
+  }
+
+  /* Question 5 : créneaux */
+  function loadSlots(){
+    return fetch(BOOKING_API + "?action=slots").then(r => r.json()).then(j => { if (!j.ok) throw 0; return j.days || []; });
+  }
+  const fmtDay = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", weekday:"short" });
+  const fmtNum = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", day:"numeric" });
+  const fmtMon = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", month:"short" });
+  const fmtLong = new Intl.DateTimeFormat("fr-FR", { timeZone:"Indian/Reunion", weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
+  function renderSlots(){
+    const box = document.getElementById("bkCal");
+    slotsPromise.then(days => {
+      if (!days.length){ box.innerHTML = '<div class="bk-load">Aucun créneau libre pour le moment. Écrivez-nous à <a href="' + fallback + '">hugoperrinpro@gmail.com</a>.</div>'; return; }
+      box.innerHTML = '<div class="bk-days"></div><div class="bk-slots"></div><div class="bk-tz">heure de La Réunion (UTC+4)</div>';
+      const dayRow = box.querySelector(".bk-days"), grid = box.querySelector(".bk-slots");
+      const pickDay = (d, btn) => {
+        [...dayRow.children].forEach(c => c.classList.toggle("sel", c === btn));
+        grid.innerHTML = "";
+        d.slots.forEach(s => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "bk-slot" + (s.start === data.start ? " sel" : ""); b.textContent = s.label;
+          b.addEventListener("click", () => {
+            data.start = s.start;
+            grid.querySelectorAll(".bk-slot").forEach(x => x.classList.toggle("sel", x === b));
+            document.getElementById("bkSubmit").disabled = false; err(5,"");
+          });
+          grid.appendChild(b);
+        });
+      };
+      days.forEach((d, i) => {
+        const dt = new Date(d.slots[0].start);
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "bk-day";
+        b.innerHTML = "<small>" + fmtDay.format(dt).replace(".","") + "</small><strong>" + fmtNum.format(dt) + "</strong><small>" + fmtMon.format(dt).replace(".","") + "</small>";
+        b.addEventListener("click", () => pickDay(d, b));
+        dayRow.appendChild(b);
+        if (i === 0) pickDay(d, b);
+      });
+    }).catch(() => {
+      box.innerHTML = '<div class="bk-load">Impossible de charger l\'agenda. Écrivez-nous à <a href="' + fallback + '">hugoperrinpro@gmail.com</a> ou appelez le 0692 56 04 51.</div>';
+    });
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!data.start){ err(5,"Choisissez un créneau."); return; }
+    const btn = document.getElementById("bkSubmit");
+    btn.disabled = true; btn.textContent = "réservation…";
+    const payload = { name: form.name.value.trim(), email: form.email.value.trim(), revenue: data.revenue, website: form.website.value.trim(), start: data.start, website_hp: form.website_hp.value };
+    fetch(BOOKING_API, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok){
+          document.getElementById("bkFirst").textContent = payload.name.split(/\s+/)[0];
+          document.getElementById("bkWhen").textContent = fmtLong.format(new Date(payload.start)).replace(":", "h");
+          if (!window.__phLead){ window.__phLead = true; posthog.capture("lead", { content_name: "Appel stratégique HP & CO" }); }
+          if (!window.__hpLeadSent) window.__hpLeadSent = hpTrack("Lead", { content_name: "Appel stratégique HP & CO", value: 0, currency: "EUR" });
+          show(6);
+        } else if (j.error === "taken"){
+          err(5,"Ce créneau vient d'être pris. Choisissez-en un autre.");
+          data.start = ""; slotsPromise = loadSlots(); renderSlots();
+        } else if (j.error === "limit"){
+          err(5,"Vous avez déjà réservé aujourd'hui. Répondez à l'email de confirmation pour changer de créneau.");
+        } else {
+          err(5,"Une erreur est survenue. Réessayez, ou écrivez-nous à hugoperrinpro@gmail.com.");
+        }
+      })
+      .catch(() => err(5,"Connexion impossible. Réessayez dans un instant."))
+      .finally(() => { btn.textContent = "confirmer le rendez-vous"; btn.disabled = !data.start; });
+  });
+  /* Vidéo Guyajeux : remplace le placeholder dès qu'un lien est renseigné */
+  document.querySelectorAll(".video[data-src]").forEach(v => {
+    if (!v.dataset.src) return;
+    v.innerHTML = '<video src="' + v.dataset.src + '" controls playsinline preload="metadata"></video>';
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
