@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/>
+<!-- ChatGPT Ads pixel : chargé tout de suite pour lire le clic, mais sans cookie ni envoi tant que le visiteur n'a pas accepté -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+(function(){var ok=false;try{var c=JSON.parse(localStorage.getItem("hpco_consent"));ok=!!(c&&c.v==="yes"&&Date.now()-c.t<15724800000);}catch(e){}oaiq("consent",ok);})();
+oaiq("init",{pixelId:"NaBnq82xG7E3pY3pDAMjeo",debug:true});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>hp & co, agence de communication pour pme et tpe à la réunion</title>
 <meta name="description" content="HP & CO, agence de communication à La Réunion : vidéos, réseaux sociaux, publicité, site et avis Google pour les PME et TPE. Plus de visibilité, plus de clients, plus de réservations."/>
@@ -611,7 +615,7 @@ posthog.init('phc_s9iThXaGmV6REScLPq6FhiPfCdgeGdBToKjTQ6EHprZX',{api_host:'https
 </div>
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
-  <p><b>On utilise des cookies publicitaires.</b> Avec votre accord, le pixel Meta mesure les visites et les demandes de rendez-vous pour améliorer nos publicités. Sans votre accord, rien n'est déposé. <a href="confidentialite.html">En savoir plus</a></p>
+  <p><b>On utilise des cookies publicitaires.</b> Avec votre accord, les pixels Meta et ChatGPT mesurent les visites et les demandes de rendez-vous pour améliorer nos publicités. Sans votre accord, rien n'est déposé. <a href="confidentialite.html">En savoir plus</a></p>
   <div class="row"><button class="no" type="button" data-consent="no">Refuser</button><button class="yes" type="button" data-consent="yes">Accepter</button></div>
 </div>
 
@@ -649,6 +653,7 @@ posthog.init('phc_s9iThXaGmV6REScLPq6FhiPfCdgeGdBToKjTQ6EHprZX',{api_host:'https
     const v = b.dataset.consent;
     const before = readConsent();
     saveConsent(v); hideBanner();
+    if (window.oaiq) oaiq("consent", v === "yes");
     if (v === "yes") { loadPixel(); sendFormStart(); }
     else if (before === "yes") location.reload(); /* retire le pixel déjà chargé */
   }));
@@ -793,6 +798,7 @@ posthog.init('phc_s9iThXaGmV6REScLPq6FhiPfCdgeGdBToKjTQ6EHprZX',{api_host:'https
           document.getElementById("bkFirst").textContent = payload.name.split(/\s+/)[0];
           document.getElementById("bkWhen").textContent = fmtLong.format(new Date(payload.start)).replace(":", "h");
           if (!window.__phLead){ window.__phLead = true; posthog.capture("lead", { content_name: "Appel stratégique HP & CO" }); }
+          if (!window.__oaiLead && readConsent()==="yes" && window.oaiq){ window.__oaiLead = true; oaiq("measure", "appointment_scheduled", { type: "customer_action" }); }
           if (!window.__hpLeadSent) window.__hpLeadSent = hpTrack("Lead", { content_name: "Appel stratégique HP & CO", value: 0, currency: "EUR" });
           show(6);
         } else if (j.error === "taken"){
