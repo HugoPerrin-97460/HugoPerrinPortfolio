@@ -38,5 +38,3 @@ Paiement à la semaine au démarrage, tests publicitaires à petit budget coupé
 - [Étude de cas Atelier Ramatuelle](https://hugoperr.in/etude-de-cas-atelierramatuelle)
 - [Étude de cas Magnette](https://hugoperr.in/etude-de-cas-magnette)
 - [À propos de Hugo Perrin](https://hugoperr.in/a-propos)
-- [Portfolio e-commerce de Hugo Perrin (anglais)](https://hugoperr.in/candidat)
-- [À propos de Hugo Perrin (anglais)](https://hugoperr.in/about)
