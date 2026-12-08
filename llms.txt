@@ -12,6 +12,7 @@
 
 ## Secteurs
 Commerces et boutiques, restaurants et cafés, tourisme et loisirs, beauté et bien-être, immobilier et voyages, e-commerce, à La Réunion.
+Professions réglementées : avocats et pharmacies, avec une communication conforme aux règles de chaque profession.
 
 ## Résultats
 - Guyajeux (bar à jeux, Saint-Paul) : objectif de chiffre d'affaires mensuel (15 k€) atteint dès le 15 du mois, 80 000 vues sur une seule vidéo.
@@ -38,3 +39,5 @@ Paiement à la semaine au démarrage, tests publicitaires à petit budget coupé
 - [Étude de cas Atelier Ramatuelle](https://hugoperr.in/etude-de-cas-atelierramatuelle)
 - [Étude de cas Magnette](https://hugoperr.in/etude-de-cas-magnette)
 - [À propos de Hugo Perrin](https://hugoperr.in/a-propos)
+- [Marketing et community management pour avocats](https://hugoperr.in/marketing-avocats)
+- [Marketing et community management pour pharmacies](https://hugoperr.in/marketing-pharmacies)
